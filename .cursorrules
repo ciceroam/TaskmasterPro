@@ -1,0 +1,37 @@
+# TaskMaster Pro — Cursor AI Rules
+
+## Architecture
+- Follow **Clean Architecture** principles: domain → application → infrastructure → presentation.
+- Domain layer has zero framework dependencies.
+- Dependencies point inward; outer layers depend on inner layers, never the reverse.
+
+## Language & Typing
+- Python 3.11+ with **strict type hints** on every function signature.
+- Use `pydantic` models for all DTOs and request/response schemas.
+- Prefer `Enum` for fixed sets of values (e.g. task status).
+
+## Code Style
+- PEP 8 + `black` formatting (line-length 99).
+- `isort` for import ordering (profile = black).
+- Docstrings on public classes and functions (Google style).
+- All comments in English.
+
+## Testing
+- TDD workflow: write the test first, then the implementation.
+- Use `pytest` with the AAA pattern (Arrange / Act / Assert).
+- Unit tests for use cases (mock the repository).
+- Integration tests for API endpoints (use TestClient + in-memory SQLite).
+- Target ≥ 90 % line coverage.
+
+## Database
+- SQLite for local development (zero config).
+- SQLAlchemy 2.x as ORM with Alembic-ready model definitions.
+
+## API
+- FastAPI with versioned routers (`/api/v1/…`).
+- Global exception handler returning consistent JSON error responses.
+- Request validation via Pydantic; never trust raw input.
+
+## Documentation
+- Keep `README.md` up to date with setup instructions and prompt log.
+- Every PR must include a short description of the AI prompts used.
